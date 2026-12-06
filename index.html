@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="light dark" name="color-scheme"/>
-<meta property="og:title" content="أحمد القاضي | Media Buyer"/>
-<meta property="og:description" content=""/>
+<meta content="أحمد القاضي | Media Buyer" property="og:title"/>
+<meta content="" property="og:description"/>
 <link href="data:," rel="icon"/>
 <title>أحمد القاضي | Media Buyer</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -428,6 +428,20 @@ html{scroll-padding-top:82px}
 #footer .footer-contact{display:inline-flex;align-items:center;min-height:44px;color:var(--panel-fg);font-size:.9rem;font-weight:600;text-decoration:underline;text-decoration-color:var(--signal);text-underline-offset:4px}
 
 .footer-contacts{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px}
+
+#experience .sec-title,#courses .sec-title{margin-bottom:clamp(24px,4vw,50px)}
+.experience-list,.course-list{border-top:1px solid var(--ink)}
+.experience-row{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);align-items:start;gap:16px 40px;padding:24px 0;border-bottom:1px solid var(--line)}
+.experience-row h3{font:400 clamp(2rem,5.2vw,3.7rem)/1 "Instrument Serif",Georgia,serif;margin:0 0 10px}
+.experience-row p{margin:0;font-size:1.06rem}
+.experience-row p[lang="ar"]{line-height:1.75;color:var(--mute)}
+.experience-role{font-weight:600}
+.experience-role span{color:var(--mute);font-weight:400}
+.course-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,5vw,70px)}
+.course-list li{display:flex;align-items:baseline;gap:12px;min-width:0;padding:13px 0;border-bottom:1px solid var(--line);font-size:1.05rem;line-height:1.45}
+.course-list li::before{content:"";flex:0 0 5px;width:5px;height:5px;border-radius:50%;background:var(--signal);align-self:center}
+@media(max-width:640px){.experience-row,.course-list{grid-template-columns:1fr}.experience-row{gap:12px}.experience-row p[lang="ar"]{text-align:start}}
+@media(min-width:820px) and (max-width:1060px){nav.main{gap:18px}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Tajawal:wght@400;500;700&amp;display=swap" rel="stylesheet"/></head>
 <body>
@@ -435,14 +449,14 @@ html{scroll-padding-top:82px}
 <header class="site" id="siteHeader">
 <div class="wrap nav-in">
 <a class="logo" dir="rtl" href="#top" lang="ar">أحمد القاضي</a>
-<nav aria-label="Main" class="main"><a class="hover-u" href="#work">Work</a><a class="hover-u" href="#method">Method</a><a class="hover-u" href="#toolkit">Toolkit</a><a class="hover-u" href="#built">What I Built</a></nav>
+<nav aria-label="Main" class="main"><a class="hover-u" href="#work">Work</a><a class="hover-u" href="#method">Method</a><a class="hover-u" href="#experience">Experience</a><a class="hover-u" href="#toolkit">Toolkit</a><a class="hover-u" href="#built">What I Built</a></nav>
 <div style="display:flex;align-items:center;gap:16px">
 <a class="btn btn-ink" href="#work" id="navCta" style="display:none">Selected work</a>
 <button aria-expanded="false" aria-label="Menu" id="burger"><span></span><span></span></button>
 </div>
 </div>
 <div id="mobileMenu">
-<div class="wrap" style="padding-bottom:24px"><a class="mlink" href="#work">Work</a><a class="mlink" href="#method">Method</a><a class="mlink" href="#toolkit">Toolkit</a><a class="mlink" href="#built">What I Built</a></div>
+<div class="wrap" style="padding-bottom:24px"><a class="mlink" href="#work">Work</a><a class="mlink" href="#method">Method</a><a class="mlink" href="#experience">Experience</a><a class="mlink" href="#toolkit">Toolkit</a><a class="mlink" href="#built">What I Built</a></div>
 </div>
 </header>
 <main id="top">
@@ -528,7 +542,28 @@ html{scroll-padding-top:82px}
 </div>
 </section>
 <!-- TOOLKIT -->
-<section aria-labelledby="toolkit-heading" class="block" id="toolkit" lang="en">
+
+<section aria-labelledby="experience-heading" class="block" id="experience">
+<div class="wrap">
+<h2 class="sec-title reveal" id="experience-heading">Experience<em class="sig">.</em></h2>
+<div class="experience-list">
+<article class="experience-row reveal">
+<div><h3>Zikola</h3><p class="experience-role">Media Buyer <span>· Present</span></p></div>
+<p dir="rtl" lang="ar">بدير حملات مبيعات وليدز، وبختبر زوايا الكرياتيف والجمهور وصفحات الهبوط. بتابع تكلفة النتيجة وجودة الليدز عشان أحدد إيه اللي أوسّع عليه وإيه اللي محتاج تعديل.</p>
+</article>
+<article class="experience-row reveal">
+<div><h3>Azzrk</h3><p class="experience-role">Media Buyer</p></div>
+<p dir="rtl" lang="ar">بدأت كمتدرب وبعدين اشتغلت Media Buyer. كنت بدير الحملات، وأختبر الجمهور والكرياتيف، وأراجع الأرقام عشان أعدّل الاستهداف وتوزيع الميزانية.</p>
+</article>
+</div>
+</div>
+</section>
+<section aria-labelledby="courses-heading" class="block" id="courses" lang="en">
+<div class="wrap">
+<h2 class="sec-title reveal" id="courses-heading">Courses<em class="sig">.</em></h2>
+<ul class="course-list reveal"><li>Google Fundamentals of Digital Marketing</li><li>Meta Blueprint Media Buying Professional</li><li>Google Skillshop – Google Ads Search Certification</li><li>Media Buying Program (MBP) – Abd Al Rahman Alaa</li><li>Master CRO with AI and Google Tag Manager – Ebrahim Hendawy</li><li>Media Buying Growth Hacking Facebook ADS-Mohamed Elbana</li><li>Google Analytics Certification – Google Skillshop</li><li>Snapchat Ads Manager Campaign Activation – Snap Focus</li><li>Snapchat Ads Manager Optimization – Snap Focus</li></ul>
+</div>
+</section><section aria-labelledby="toolkit-heading" class="block" id="toolkit" lang="en">
 <div class="wrap"><h2 class="sec-title reveal" id="toolkit-heading">Toolkit<em class="sig">.</em></h2><div class="tool-grid reveal"><div class="tool"><h3>Platforms</h3><ul><li><span>Meta Ads</span><span aria-hidden="true" class="sparkle">✦</span></li><li><span>TikTok Ads</span><span aria-hidden="true" class="sparkle">✦</span></li><li><span>Snapchat Ads</span><span aria-hidden="true" class="sparkle">✦</span></li><li><span>Google Ads</span><span aria-hidden="true" class="sparkle">✦</span></li></ul></div><div class="tool"><h3>Strategy</h3><ul><li><span>Account Audits</span><span aria-hidden="true" class="sparkle">✦</span></li><li><span>Creative Briefing</span><span aria-hidden="true" class="sparkle">✦</span></li><li><span>Hook Testing</span><span aria-hidden="true" class="sparkle">✦</span></li><li><span>Budget Pacing</span><span aria-hidden="true" class="sparkle">✦</span></li></ul></div><div class="tool"><h3>Data &amp; Tooling</h3><ul><li><span>Tracking Setup</span><span aria-hidden="true" class="sparkle">✦</span></li><li><span>GA4</span><span aria-hidden="true" class="sparkle">✦</span></li><li><span>Google Tag Manager</span><span aria-hidden="true" class="sparkle">✦</span></li><li><span>Microsoft Clarity</span><span aria-hidden="true" class="sparkle">✦</span></li><li><span>Performance Reporting</span><span aria-hidden="true" class="sparkle">✦</span></li></ul></div><div class="tool"><h3>Production <small>(if needed)</small></h3><ul><li><span>Landing Page Builds</span><span aria-hidden="true" class="sparkle">✦</span></li><li><span>Ad Video Production</span><span aria-hidden="true" class="sparkle">✦</span></li><li><span>Ad Visual Design</span><span aria-hidden="true" class="sparkle">✦</span></li></ul></div></div></div>
 </section>
 <section aria-label="What I Built" class="block" id="built">
