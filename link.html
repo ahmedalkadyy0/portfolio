@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Link, an AI-assisted workflow built by Ahmed Alkady to turn a product URL into campaign research and draft creative." name="description"/>
+<title>Link · What I Built · Ahmed Alkady</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&amp;family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700&amp;family=Tajawal:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{color-scheme:light;--paper:#eeeae2;--ink:#0f0f0d;--muted:#5c574e;--line:#bdb7aa;--signal:#ff4d1f;--accent:#a43013;--soft:#e5ded2}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#131311;--ink:#eeeae2;--muted:#b3ada1;--line:#45433d;--accent:#ff7855;--soft:#201f1b}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 "Inter Tight",Arial,sans-serif}
+[lang=ar]{font-family:Tajawal,Tahoma,sans-serif;letter-spacing:normal}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.wrap{width:min(1320px,calc(100% - 72px));margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:68px;border-bottom:1px solid var(--line)}
+.top a{text-underline-offset:5px}
+.top .name{font:400 1.65rem Amiri,serif;text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:end;gap:clamp(24px,7vw,110px);padding-block:clamp(46px,9vw,120px) 45px}
+.label{display:block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.hero h1{font:400 clamp(6.5rem,18vw,16rem)/.77 "Instrument Serif",Georgia,serif;letter-spacing:-.06em;margin:.13em 0 0}
+.hero h1 em{color:var(--signal);font-weight:400}
+.hero h2,.step h2{font:400 clamp(2.1rem,4vw,3.8rem)/1.2 Amiri,Georgia,serif;margin:0}
+.hero p,.step-copy p{font-size:clamp(1.08rem,1.45vw,1.25rem);line-height:1.65;margin:12px 0;color:var(--muted)}
+.hero .example{border-top:1px solid var(--line);padding-top:10px;margin-top:18px;font-size:.87rem}
+.jump{display:flex;flex-wrap:wrap;gap:8px 25px;align-items:center;padding-block:4px 13px}
+.jump a{display:inline-flex;align-items:center;min-height:32px;text-decoration:none;font-size:.87rem;font-weight:600}
+.jump a:hover{color:var(--accent)}
+.step{display:grid;grid-template-columns:minmax(230px,.72fr) minmax(0,1.8fr);gap:clamp(24px,5vw,75px);padding-block:clamp(38px,7vw,85px);border-bottom:1px solid var(--line)}
+.step-copy{align-self:start;position:sticky;top:80px}
+.step h2{font-size:clamp(2rem,3.15vw,3.15rem);margin-top:14px;text-align:right}
+.flow{display:block;color:var(--accent);font-weight:700;text-align:right;border-top:1px solid var(--line);padding-top:8px;margin-top:19px}
+.proof-stack{display:grid;gap:26px;min-width:0}
+.proof{margin:0;border:1px solid var(--line);background:var(--soft);border-radius:6px;overflow:hidden}
+.proof-open{border:0;margin:0;padding:0;width:100%;display:block;cursor:zoom-in;background:#181716;text-align:left}
+.proof-open:focus-visible{outline-offset:-4px}
+.shot{position:relative;display:block;width:100%}
+.shot img{width:100%;height:auto;display:block}
+.mark{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);border:1.5px solid #ff693f;border-radius:5px;pointer-events:none;box-shadow:0 0 0 1px #1817165c}
+.mark b{position:absolute;top:-8px;left:-8px;background:#ff693f;color:#19130f;min-width:17px;height:17px;border-radius:50%;text-align:center;font:700 11px/17px "Inter Tight",Arial,sans-serif}
+figcaption{padding:13px 16px}
+.caption-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.caption-head span{font-size:.82rem;color:var(--muted)}
+figcaption ol{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:2px;color:var(--muted);font-size:.94rem}
+figcaption li{display:flex;gap:8px;align-items:baseline}
+figcaption li b{color:var(--accent)}
+.project-footer{padding:24px 0 45px;display:flex;justify-content:space-between;gap:12px;color:var(--muted)}
+dialog{width:min(1400px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:#0c0b0ae0}
+.dialog-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.dialog-toolbar button{font:inherit;background:var(--ink);color:var(--paper);border:0;padding:5px 12px;border-radius:99px;cursor:pointer}
+#expanded{overflow:auto}
+#expanded.zoom .shot{width:max(100%,var(--native))}
+@media(max-width:760px){.wrap{width:calc(100% - 28px)}.hero,.step{grid-template-columns:1fr}.hero{padding-top:45px}.hero h1{font-size:clamp(6.8rem,28vw,11rem)}.step-copy{position:static}.step-copy h2{text-align:start}.mark{border-width:1px}.mark b{height:14px;min-width:14px;font-size:9px;line-height:14px;left:-5px;top:-5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+.hero .try-jump{display:inline-flex;color:var(--accent);font-weight:700;text-underline-offset:4px}
+.try-link{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(20px,5vw,75px);padding-block:clamp(42px,7vw,88px);border-bottom:1px solid var(--line)}
+.try-lead h2{font:400 clamp(3.6rem,9vw,7rem)/.95 "Instrument Serif",Georgia,serif;margin:10px 0 18px}
+.try-lead h2 em{color:var(--signal)}
+.try-lead p{max-width:430px;text-align:start;color:var(--muted);font-size:1.1rem}
+.engine-list{list-style:none;display:flex;gap:8px 16px;flex-wrap:wrap;margin:12px 0 23px;padding:0;font-size:.89rem;font-weight:600}
+.download{display:inline-flex;align-items:center;min-height:43px;background:var(--signal);color:#161614;text-decoration:none;padding:8px 18px;border-radius:100px;font-weight:700}
+.download:hover{background:var(--ink);color:var(--paper)}
+.setup{margin:0;padding-inline-start:23px}
+.setup li{padding:13px 4px;border-top:1px solid var(--line)}
+.setup li::marker{font-weight:700;color:var(--accent)}
+.setup h3,.setup p{margin:0}
+.setup p,.edition-note{color:var(--muted)}
+.setup code{display:inline-block;font-size:.85em}
+.edition-note{grid-column:1/-1;margin:0;border-top:1px solid var(--line);padding-top:12px;font-size:.9rem}
+@media(max-width:760px){.try-link{grid-template-columns:1fr}}
+
+.try-lead .platforms{font-family:"Inter Tight",Arial,sans-serif;font-size:.9rem;margin-top:15px}
+.platforms span{color:var(--muted)}
+.prompt-box{margin-top:14px;background:var(--soft);border:1px solid var(--line);border-radius:7px;padding:12px}
+.prompt-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px}
+.prompt-head label,.copy-prompt{font:600 .88rem/1.3 "Inter Tight",Arial,sans-serif}
+.copy-prompt{cursor:pointer;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+.copy-prompt:hover{border-color:var(--accent);color:var(--accent)}
+.prompt-box textarea{display:block;width:100%;padding:8px 0;background:transparent;border:0;color:var(--ink);font:1rem/1.65 Tajawal,Tahoma,sans-serif;resize:vertical}
+.copy-status{display:block;color:var(--accent);font-size:.85rem}
+.copy-status:empty{display:none}
+</style>
+</head>
+<body id="top">
+<div class="wrap">
+<header class="top"><a data-back="" href="index.html">Back to portfolio</a><a class="name" data-back="" dir="rtl" href="index.html" lang="ar">أحمد القاضي</a></header>
+<main>
+<section aria-labelledby="project-title" class="hero">
+<div><span class="label">What I Built</span><h1 id="project-title">Link</h1></div>
+<div><h2 dir="rtl" lang="ar">من رابط منتج لخطة اختبار إعلاني</h2>
+<p dir="rtl" lang="ar">بنيت Link عشان أبدأ من صفحة منتج واحدة، وأطلع منها بفهم للجمهور وزوايا إعلانية ومسودات أقدر أراجعها قبل التنفيذ.</p>
+<p class="example" dir="rtl" lang="ar">تجربة على جينز من H&amp;M السعودية · المخرجات بالعربي السعودي</p><a class="try-jump" href="#try-link">Try Link</a></div>
+</section>
+<nav aria-label="Project steps" class="jump"><a href="#input">Start with a link</a><a href="#strategy">Build the strategy</a><a href="#audience">Define the audience</a><a href="#creative">Make a concept</a><a href="#search">Plan paid search</a></nav>
+<article aria-labelledby="input-title" class="step" id="input">
+<div class="step-copy">
+<span class="label">Start with a link</span>
+<h2 dir="rtl" id="input-title" lang="ar">ابدأ بصفحة المنتج</h2>
+<p dir="rtl" lang="ar">دخلت رابط صفحة الجينز من H&amp;M السعودية. «لينك» قرأت الصفحة وطلّعت ملف للمنتج فيه الاسم والبراند والسعر. الحقول دي قابلة للتعديل قبل ما تبدأ توليد الاستراتيجية.</p>
+<span class="flow" dir="rtl" lang="ar">رابط عام ← بيانات المنتج</span>
+</div>
+<div class="proof-stack"><figure class="proof">
+<button aria-haspopup="dialog" aria-label="Enlarge New project" class="proof-open" type="button">
+<span class="shot"><img alt="New project" height="636" loading="lazy" src="link-media/project.png" width="1281"/><span aria-hidden="true" class="mark" style="--x:30%;--y:36%;--w:40%;--h:9%"><b>1</b></span></span>
+</button>
+<figcaption><div class="caption-head"><strong>New project</strong><span lang="ar">اضغط للتكبير</span></div><ol dir="rtl" lang="ar"><li><b>1</b><span>رابط صفحة الجينز هو نقطة البداية.</span></li></ol></figcaption>
+</figure><figure class="proof">
+<button aria-haspopup="dialog" aria-label="Enlarge Product DNA" class="proof-open" type="button">
+<span class="shot"><img alt="Product DNA" height="652" loading="lazy" src="link-media/product.png" width="1258"/><span aria-hidden="true" class="mark" style="--x:23%;--y:27%;--w:58%;--h:7%"><b>1</b></span><span aria-hidden="true" class="mark" style="--x:23%;--y:70%;--w:67%;--h:28%"><b>2</b></span></span>
+</button>
+<figcaption><div class="caption-head"><strong>Product DNA</strong><span lang="ar">اضغط للتكبير</span></div><ol dir="rtl" lang="ar"><li><b>1</b><span>رابط المصدر اللي اتقرت منه بيانات المنتج.</span></li><li><b>2</b><span>بيانات مستخرجة تقدر تراجعها، زي اسم المنتج والبراند والسعر.</span></li></ol></figcaption>
+</figure></div>
+</article>
+<article aria-labelledby="strategy-title" class="step" id="strategy">
+<div class="step-copy">
+<span class="label">Build the strategy</span>
+<h2 dir="rtl" id="strategy-title" lang="ar">حدّد رسالة الإعلان</h2>
+<p dir="rtl" lang="ar">قسم Buyer Psychology بيطلع ست مخرجات مترابطة: أساس الرسالة، وشرائح الجمهور، ومراحل الوعي، والزوايا الإعلانية، والاعتراضات، والمنافسين. في المثال ده، من الفوايد المقترحة إن طول الجينز عند الكاحل جاهز من غير تقصير، ومن الاعتراضات إن القَصّة ممكن تطلع أوسع من المطلوب.</p>
+<span class="flow" dir="rtl" lang="ar">بيانات المنتج ← فرضيات تسويقية</span>
+</div>
+<div class="proof-stack"><figure class="proof">
+<button aria-haspopup="dialog" aria-label="Enlarge Strategy outline" class="proof-open" type="button">
+<span class="shot"><img alt="Strategy outline" height="646" loading="lazy" src="link-media/brief.png" width="1289"/><span aria-hidden="true" class="mark" style="--x:22%;--y:28%;--w:74%;--h:29%"><b>1</b></span></span>
+</button>
+<figcaption><div class="caption-head"><strong>Strategy outline</strong><span lang="ar">اضغط للتكبير</span></div><ol dir="rtl" lang="ar"><li><b>1</b><span>هيكل الاستراتيجية من التموضع لشرائح الجمهور والزوايا والاعتراضات.</span></li></ol></figcaption>
+</figure><figure class="proof">
+<button aria-haspopup="dialog" aria-label="Enlarge Buyer psychology" class="proof-open" type="button">
+<span class="shot"><img alt="Buyer psychology" height="630" loading="lazy" src="link-media/strategy.png" width="1267"/><span aria-hidden="true" class="mark" style="--x:24%;--y:37%;--w:72%;--h:15%"><b>2</b></span><span aria-hidden="true" class="mark" style="--x:61%;--y:78%;--w:36%;--h:16%"><b>3</b></span><span aria-hidden="true" class="mark" style="--x:21.5%;--y:11.1%;--w:39.3%;--h:8.4%"><b>1</b></span></span>
+</button>
+<figcaption><div class="caption-head"><strong>Buyer psychology</strong><span lang="ar">اضغط للتكبير</span></div><ol dir="rtl" lang="ar"><li><b>1</b> مخرجات Buyer Psychology في الشريط العلوي: Foundation، Personas، Awareness، Angles، Objections، وCompetitors.</li><li><b>2</b><span>الفائدة المقترحة: راحة القَصّة وطول الكاحل الجاهز.</span></li><li><b>3</b><span>اعتراض الشراء: هل القَصّة هتطلع أوسع من اللازم؟</span></li></ol></figcaption>
+</figure></div>
+</article>
+<article aria-labelledby="audience-title" class="step" id="audience">
+<div class="step-copy">
+<span class="label">Define the audience</span>
+<h2 dir="rtl" id="audience-title" lang="ar">اكتب لشخص في موقف حقيقي</h2>
+<p dir="rtl" lang="ar">بدل وصف جمهور واسع، الأداة اقترحت شرائح بمواقف يومية مختلفة. مثال منها موظفة عايزة جينز مريح للشغل، لكن عندها تردد إن القَصّة الواسعة تبان غير مناسبة في المكتب.</p>
+<span class="flow" dir="rtl" lang="ar">فرضيات ← شرائح واعتراضات</span>
+</div>
+<div class="proof-stack"><figure class="proof">
+<button aria-haspopup="dialog" aria-label="Enlarge Audience segments" class="proof-open" type="button">
+<span class="shot"><img alt="Audience segments" height="608" loading="lazy" src="link-media/audience.png" width="1270"/><span aria-hidden="true" class="mark" style="--x:23%;--y:57%;--w:23%;--h:30%"><b>1</b></span></span>
+</button>
+<figcaption><div class="caption-head"><strong>Audience segments</strong><span lang="ar">اضغط للتكبير</span></div><ol dir="rtl" lang="ar"><li><b>1</b><span>لقطة من يوم الشخصية، ومعاها السبب اللي ممكن يأخر قرار الشراء.</span></li></ol></figcaption>
+</figure></div>
+</article>
+<article aria-labelledby="creative-title" class="step" id="creative">
+<div class="step-copy">
+<span class="label">Make a concept</span>
+<h2 dir="rtl" id="creative-title" lang="ar">حوّل الزاوية لكونسبت إعلان</h2>
+<p dir="rtl" lang="ar">بعد اختيار شريحة الجمهور والمقاس، Link بتقترح كونسبت للإعلان وأشكال مناسبة لتنفيذه. كل اقتراح بيحدد الفكرة، والنص المبدئي، وطريقة ترتيب العناصر. هنا اخترت مقاس 9:16 وعاينت شكل الفكرة عشان أراجعها قبل التنفيذ.</p>
+<span class="flow" dir="rtl" lang="ar">شريحة وزاوية ← فكرة إعلان وأشكال مقترحة</span>
+</div>
+<div class="proof-stack"><figure class="proof">
+<button aria-haspopup="dialog" aria-label="Enlarge Creative setup" class="proof-open" type="button">
+<span class="shot"><img alt="Creative setup" height="635" loading="lazy" src="link-media/creative.png" width="1267"/><span aria-hidden="true" class="mark" style="--x:22%;--y:20%;--w:72%;--h:12%"><b>1</b></span></span>
+</button>
+<figcaption><div class="caption-head"><strong>Creative setup</strong><span lang="ar">اضغط للتكبير</span></div><ol dir="rtl" lang="ar"><li><b>1</b><span>اختيار شريحة الجمهور، وشكل عرض الفكرة، والمقاس قبل اقتراح الكونسبت.</span></li></ol></figcaption>
+</figure><figure class="proof">
+<button aria-haspopup="dialog" aria-label="Enlarge Concept preview" class="proof-open" type="button">
+<span class="shot"><img alt="Concept preview" height="625" loading="lazy" src="link-media/ad.png" width="1123"/><span aria-hidden="true" class="mark" style="--x:37%;--y:19%;--w:18%;--h:54%"><b>1</b></span><span aria-hidden="true" class="mark" style="--x:73%;--y:90%;--w:12%;--h:7%"><b>2</b></span></span>
+</button>
+<figcaption><div class="caption-head"><strong>Concept preview</strong><span lang="ar">اضغط للتكبير</span></div><ol dir="rtl" lang="ar"><li><b>1</b><span>معاينة لكونسبت عمودي بمقاس 9:16: توزيع الصورة والعنوان والنص وزر الدعوة للإجراء.</span></li><li><b>2</b><span>حفظ معاينة الكونسبت بصيغة PNG للمراجعة أو مشاركتها مع فريق التنفيذ.</span></li></ol></figcaption>
+</figure></div>
+</article>
+<article aria-labelledby="search-title" class="step" id="search">
+<div class="step-copy">
+<span class="label">Plan paid search</span>
+<h2 dir="rtl" id="search-title" lang="ar">جهّز كلمات البحث</h2>
+<p dir="rtl" lang="ar">الأداة بتقترح مجموعات كلمات حسب نية الباحث، زي اللي بيدوّر على حل لمشكلة في القَصّة أو اللي بيقارن بين بدائل. كل اقتراح معاه نوع مطابقة، والقائمة قابلة للتصدير.</p>
+<span class="flow" dir="rtl" lang="ar">نية بحث ← كلمات مقترحة</span>
+</div>
+<div class="proof-stack"><figure class="proof">
+<button aria-haspopup="dialog" aria-label="Enlarge Search keywords" class="proof-open" type="button">
+<span class="shot"><img alt="Search keywords" height="653" loading="lazy" src="link-media/search.png" width="1283"/><span aria-hidden="true" class="mark" style="--x:29%;--y:33%;--w:11%;--h:6%"><b>1</b></span><span aria-hidden="true" class="mark" style="--x:87%;--y:13%;--w:11%;--h:8%"><b>2</b></span></span>
+</button>
+<figcaption><div class="caption-head"><strong>Search keywords</strong><span lang="ar">اضغط للتكبير</span></div><ol dir="rtl" lang="ar"><li><b>1</b><span>نوع المطابقة ظاهر جنب الكلمة المفتاحية.</span></li><li><b>2</b><span>تصدير القائمة بصيغة CSV أو Excel.</span></li></ol></figcaption>
+</figure></div>
+</article>
+<section aria-labelledby="try-heading" class="try-link" id="try-link">
+<div class="try-lead"><span class="label">Local CLI edition</span><h2 id="try-heading">Try Link<em>.</em></h2>
+<p dir="rtl" lang="ar">نزّل فايل الكود من هنا. Link يشتغل مع أي واحد من الـCLI التلاتة، بشرط يكون متثبّت ومسجّل دخولك عليه.</p>
+<ul aria-label="Supported agent CLIs" class="engine-list"><li>Codex CLI</li><li>Claude Code</li><li>Antigravity CLI</li></ul>
+<a class="download" download="link-ai-cli.zip" href="link-ai-cli.zip">Download Link · ZIP</a><p class="platforms" lang="en">macOS · Linux · Windows <span>(via WSL)</span></p></div>
+<ol class="setup" dir="rtl" lang="ar">
+<li><h3>نزّل فايل الكود وفكّ الضغط</h3><p>كل اللي تحتاجه Python 3.10 أو أحدث، وواحد من محركات الـCLI التلاتة.</p></li>
+<li><h3>ابعت البرومبت للـAI agent</h3><p>افتح فايل الكود مع الـagent، وانسخ البرومبت ده. هيجهّز التثبيت ويشغّل Link عندك، وبعدها يديك الرابط المحلي.</p><div class="prompt-box"><div class="prompt-head"><label for="install-prompt" lang="en">Setup prompt</label><button class="copy-prompt" lang="en" type="button">Copy prompt</button></div><textarea dir="rtl" id="install-prompt" lang="ar" readonly="" rows="6">ده فايل الكود بتاع Link. فكّ الضغط لو لسه مضغوط، واقرأ README، وجهّز بيئة Python وثبّت الاعتماديات. استخدم واحد من محركات الـCLI اللي عندي ومتسجّل دخولي فيه: Codex CLI أو Claude Code أو Antigravity CLI. شغّل Link على localhost واتأكد إن الصفحة فتحت، وبعدها ابعتلي الرابط المحلي.</textarea><span aria-live="polite" class="copy-status" role="status"></span></div></li>
+</ol>
+<p class="edition-note" dir="rtl" lang="ar">التحميل فيه نسخة Streamlit المحلية بواجهة خاصة بيها. السكرين شوتات فوق بتعرض واجهة Link المستخدمة في تجربة الجينز.</p>
+</section></main>
+<footer class="project-footer"><a data-back="" href="index.html">Back to portfolio</a><a href="#top">Back to top</a></footer>
+</div>
+<dialog aria-label="Screenshot preview" id="viewer">
+<div class="dialog-toolbar"><strong id="view-title"></strong><div><button aria-pressed="false" id="zoom" type="button">100%</button> <button id="close" type="button">Close</button></div></div>
+<div id="expanded"></div>
+</dialog>
+<script>
+const viewer = document.querySelector('#viewer');
+const expanded = document.querySelector('#expanded');
+const zoom = document.querySelector('#zoom');
+const title = document.querySelector('#view-title');
+document.querySelectorAll('.proof-open').forEach(button => {
+  button.addEventListener('click', () => {
+    const shot = button.querySelector('.shot').cloneNode(true);
+    const image = shot.querySelector('img');
+    image.loading = 'eager';
+    expanded.replaceChildren(shot);
+    expanded.style.setProperty('--native', image.getAttribute('width') + 'px');
+    expanded.classList.remove('zoom');
+    zoom.setAttribute('aria-pressed','false');
+    zoom.textContent = '100%';
+    title.textContent = image.alt;
+    viewer.showModal();
+    expanded.scrollLeft = 0;
+  });
+});
+zoom.addEventListener('click', () => {
+  const active = expanded.classList.toggle('zoom');
+  zoom.setAttribute('aria-pressed', String(active));
+  zoom.textContent = active ? 'Fit' : '100%';
+});
+document.querySelector('#close').addEventListener('click', () => viewer.close());
+
+const promptField = document.querySelector('#install-prompt');
+const copyPrompt = document.querySelector('.copy-prompt');
+const copyStatus = document.querySelector('.copy-status');
+copyPrompt.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(promptField.value);
+    copyPrompt.textContent = 'Copied';
+    copyStatus.textContent = 'اتنسخ البرومبت.';
+  } catch {
+    promptField.focus();
+    promptField.select();
+    copyStatus.textContent = 'البرومبت متحدّد. انسخه من الكيبورد.';
+  }
+});
+</script>
+</body>
+</html>
